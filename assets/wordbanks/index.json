@@ -1,0 +1,59 @@
+{
+    "version": 1,
+    "files": [
+        {
+            "path": "assets/wordbanks/日常.toml",
+            "category": "日常",
+            "difficulty": "easy",
+            "enabled": true
+        },
+        {
+            "path": "assets/wordbanks/简单易懂.toml",
+            "category": "简单易懂",
+            "difficulty": "easy",
+            "enabled": true
+        },
+        {
+            "path": "assets/wordbanks/大杂烩.toml",
+            "category": "大杂烩",
+            "difficulty": "easy",
+            "enabled": true
+        },
+        {
+            "path": "assets/wordbanks/美食江湖.toml",
+            "category": "美食江湖",
+            "difficulty": "normal",
+            "enabled": true
+        },
+        {
+            "path": "assets/wordbanks/荧幕世界.toml",
+            "category": "荧幕世界",
+            "difficulty": "normal",
+            "enabled": true
+        },
+        {
+            "path": "assets/wordbanks/职场生存.toml",
+            "category": "职场生存",
+            "difficulty": "normal",
+            "enabled": true
+        },
+        {
+            "path": "assets/wordbanks/奇趣自然.toml",
+            "category": "奇趣自然",
+            "difficulty": "normal",
+            "enabled": true
+        },
+        {
+            "path": "assets/wordbanks/运动竞技.toml",
+            "category": "运动竞技",
+            "difficulty": "normal",
+            "enabled": true
+        },
+        {
+            "path": "assets/wordbanks/脑洞大开.toml",
+            "category": "脑洞大开",
+            "difficulty": "hard",
+            "enabled": true
+        }
+    ]
+}

@@ -1,0 +1,201 @@
+name = "美食江湖"
+
+[[pairs]]
+civilian = "火锅"
+undercover = "串串香"
+
+[[pairs]]
+civilian = "小笼包"
+undercover = "灌汤包"
+
+[[pairs]]
+civilian = "煎饼果子"
+undercover = "手抓饼"
+
+[[pairs]]
+civilian = "豆腐脑"
+undercover = "胡辣汤"
+
+[[pairs]]
+civilian = "螺蛳粉"
+undercover = "酸辣粉"
+
+[[pairs]]
+civilian = "热干面"
+undercover = "炸酱面"
+
+[[pairs]]
+civilian = "麻辣香锅"
+undercover = "干锅"
+
+[[pairs]]
+civilian = "烧烤"
+undercover = "铁板烧"
+
+[[pairs]]
+civilian = "生煎"
+undercover = "锅贴"
+
+[[pairs]]
+civilian = "馄饨"
+undercover = "云吞"
+
+[[pairs]]
+civilian = "烧麦"
+undercover = "春卷"
+
+[[pairs]]
+civilian = "肉夹馍"
+undercover = "驴肉火烧"
+
+[[pairs]]
+civilian = "臭豆腐"
+undercover = "毛豆腐"
+
+[[pairs]]
+civilian = "烤鸭"
+undercover = "烧鹅"
+
+[[pairs]]
+civilian = "小龙虾"
+undercover = "基围虾"
+
+[[pairs]]
+civilian = "宫保鸡丁"
+undercover = "辣子鸡"
+
+[[pairs]]
+civilian = "红烧肉"
+undercover = "东坡肉"
+
+[[pairs]]
+civilian = "糖醋排骨"
+undercover = "可乐鸡翅"
+
+[[pairs]]
+civilian = "酸菜鱼"
+undercover = "水煮鱼"
+
+[[pairs]]
+civilian = "水煮肉片"
+undercover = "毛血旺"
+
+[[pairs]]
+civilian = "回锅肉"
+undercover = "小炒肉"
+
+[[pairs]]
+civilian = "佛跳墙"
+undercover = "全家福"
+
+[[pairs]]
+civilian = "月饼"
+undercover = "蛋黄酥"
+
+[[pairs]]
+civilian = "粽子"
+undercover = "糯米鸡"
+
+[[pairs]]
+civilian = "青团"
+undercover = "艾糍"
+
+[[pairs]]
+civilian = "豆汁"
+undercover = "面茶"
+
+[[pairs]]
+civilian = "卤煮"
+undercover = "羊杂汤"
+
+[[pairs]]
+civilian = "蛋炒饭"
+undercover = "扬州炒饭"
+
+[[pairs]]
+civilian = "番茄炒蛋"
+undercover = "韭菜炒蛋"
+
+[[pairs]]
+civilian = "麻婆豆腐"
+undercover = "家常豆腐"
+
+[[pairs]]
+civilian = "地三鲜"
+undercover = "东北乱炖"
+
+[[pairs]]
+civilian = "拔丝地瓜"
+undercover = "糖油粑粑"
+
+[[pairs]]
+civilian = "驴打滚"
+undercover = "豌豆黄"
+
+[[pairs]]
+civilian = "双皮奶"
+undercover = "姜撞奶"
+
+[[pairs]]
+civilian = "龟苓膏"
+undercover = "烧仙草"
+
+[[pairs]]
+civilian = "蛋挞"
+undercover = "菠萝包"
+
+[[pairs]]
+civilian = "吐司"
+undercover = "三明治"
+
+[[pairs]]
+civilian = "可颂"
+undercover = "甜甜圈"
+
+[[pairs]]
+civilian = "意面"
+undercover = "乌冬面"
+
+[[pairs]]
+civilian = "寿司"
+undercover = "饭团"
+
+[[pairs]]
+civilian = "天妇罗"
+undercover = "炸鸡排"
+
+[[pairs]]
+civilian = "泡菜"
+undercover = "榨菜"
+
+[[pairs]]
+civilian = "老干妈"
+undercover = "豆瓣酱"
+
+[[pairs]]
+civilian = "冰糖葫芦"
+undercover = "棉花糖"
+
+[[pairs]]
+civilian = "爆米花"
+undercover = "锅巴"
+
+[[pairs]]
+civilian = "话梅"
+undercover = "陈皮糖"
+
+[[pairs]]
+civilian = "奶茶"
+undercover = "果茶"
+
+[[pairs]]
+civilian = "豆花"
+undercover = "布丁"
+
+[[pairs]]
+civilian = "凉皮"
+undercover = "凉面"
+
+[[pairs]]
+civilian = "油条"
+undercover = "麻花"
