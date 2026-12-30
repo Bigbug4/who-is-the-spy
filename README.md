@@ -192,6 +192,8 @@ flutter build ipa --release --dart-define=GITHUB_REPO=Bigbug4/who-is-the-spy
 
 没有 Mac 时可用仓库自带工作流 `.github/workflows/ios-unsigned.yml`（Actions 手动触发或推送 `v*` tag）产出**未签名** `Runner-unsigned.ipa`（已在 macOS runner 实测编译通过），再用 Sideloadly / AltStore 以个人 Apple ID 重签安装。完整步骤、差异与真机回归清单见 `docs/06-iOS适配与构建指南.md`。
 
+**上架信息**（包名 / Bundle ID、签名证书指纹、OPPO 开放平台填写项、商店文案、权限与隐私政策草稿、iOS App Store 字段、发版检查清单）集中整理在 `docs/07-应用商店上架信息.md`。
+
 ---
 
 ## 6. 已知事项与后续
