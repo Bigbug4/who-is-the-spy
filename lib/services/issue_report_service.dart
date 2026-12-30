@@ -2,15 +2,23 @@ import 'package:uncover_agent/utils/app_logger.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class IssueReportService {
+  /// 反馈邮箱由构建参数注入（--dart-define=SUPPORT_EMAIL=...）。
+  /// 公开仓库不写死个人邮箱；未注入时反馈入口会提示未配置。
   static const String supportEmail = String.fromEnvironment(
     'SUPPORT_EMAIL',
-    defaultValue: '<SUPPORT_EMAIL>',
+    defaultValue: '',
   );
+
+  static bool get isConfigured => supportEmail.trim().isNotEmpty;
 
   static Future<bool> sendLogsByEmail({
     String? userDescription,
     String? issueType,
   }) async {
+    if (!isConfigured) {
+      AppLogger.warning('Support email is not configured', name: 'IssueReportService');
+      return false;
+    }
     final normalizedIssueType = (issueType ?? '').trim().isEmpty ? '其他' : issueType!.trim();
     final body = AppLogger.buildIssueReport(
       userDescription: userDescription,

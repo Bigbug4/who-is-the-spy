@@ -382,7 +382,13 @@ class _SetupScreenState extends State<SetupScreen> {
 
     if (!mounted) return;
     setState(() => _isSendingIssueReport = false);
-    _showSnack(success ? '已打开邮箱，请确认后发送。' : '未找到可用邮箱客户端，请稍后重试。');
+    _showSnack(
+      success
+          ? '已打开邮箱，请确认后发送。'
+          : IssueReportService.isConfigured
+              ? '未找到可用邮箱客户端，请稍后重试。'
+              : '未配置反馈邮箱，请通过应用商店页面反馈。',
+    );
   }
 
   Future<void> _openReleasePage() async {

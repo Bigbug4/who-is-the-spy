@@ -165,9 +165,10 @@ adb install -r build\app\outputs\flutter-apk\app-arm64-v8a-release.apk
 
 ### 签名
 
-- keystore：`<local-keystore>`（别名 `uncover`，PKCS12，RSA 2048，有效期 10000 天）
+- keystore：本机路径与别名不在仓库中记录（`android/key.properties` 中 `storeFile` 指向本机 `.jks`，PKCS12，RSA 2048）
 - 配置文件：`android/key.properties`（已在 `.gitignore` 中忽略，**不要提交到版本库**）
-- 备份好 keystore 与密码，后续升级必须使用同一签名。
+- 备份好 keystore 与密码，后续升级必须使用同一签名；证书指纹用 `apksigner verify --print-certs <apk>` 在本机查看。
+- 反馈邮箱通过构建参数注入：`--dart-define=SUPPORT_EMAIL=<反馈邮箱>`（未注入时应用内反馈入口会提示未配置）。
 
 ---
 
@@ -192,7 +193,7 @@ flutter build ipa --release --dart-define=GITHUB_REPO=Bigbug4/who-is-the-spy
 
 没有 Mac 时可用仓库自带工作流 `.github/workflows/ios-unsigned.yml`（Actions 手动触发或推送 `v*` tag）产出**未签名** `Runner-unsigned.ipa`（已在 macOS runner 实测编译通过），再用 Sideloadly / AltStore 以个人 Apple ID 重签安装。完整步骤、差异与真机回归清单见 `docs/06-iOS适配与构建指南.md`。
 
-**上架信息**（包名 / Bundle ID、签名证书指纹、OPPO 开放平台填写项、商店文案、权限与隐私政策草稿、iOS App Store 字段、发版检查清单）集中整理在 `docs/07-应用商店上架信息.md`。
+**上架与登记材料**：`docs/07-应用商店上架信息.md`（应用身份 / 平台填写总览）、`docs/store/OPPO软件商店上架材料.md`（OPPO 展示信息 / 权限说明 / 资质信息 / 隐私政策页）、`docs/copyright/软著登记填写文案.md`（软著登记逐字段填写文案）；证书指纹、keystore 路径、反馈邮箱等敏感信息不入库，需在本机获取。
 
 ---
 
