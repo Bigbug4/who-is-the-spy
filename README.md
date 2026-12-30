@@ -190,14 +190,14 @@ open ios/Runner.xcworkspace      # 选 Signing Team 后真机运行
 flutter build ipa --release --dart-define=GITHUB_REPO=Bigbug4/who-is-the-spy
 ```
 
-没有 Mac 时可用仓库自带工作流 `.github/workflows/ios-unsigned.yml`（Actions 手动触发或推送 `v*` tag）产出**未签名** `Runner-unsigned.ipa`，再用 Sideloadly / AltStore 以个人 Apple ID 重签安装。完整步骤、差异与真机回归清单见 `docs/06-iOS适配与构建指南.md`。
+没有 Mac 时可用仓库自带工作流 `.github/workflows/ios-unsigned.yml`（Actions 手动触发或推送 `v*` tag）产出**未签名** `Runner-unsigned.ipa`（已在 macOS runner 实测编译通过），再用 Sideloadly / AltStore 以个人 Apple ID 重签安装。完整步骤、差异与真机回归清单见 `docs/06-iOS适配与构建指南.md`。
 
 ---
 
 ## 6. 已知事项与后续
 
 - 未做真机自动化测试，需在真机（一加 Ace 2 / Android 16）上手工回归一遍新界面、音效与振动。
-- iOS 版本未在本机编译验证（Windows 无 Xcode）：配置与 Dart 侧兼容已改好，需在 macOS / GitHub Actions 上首次构建确认，清单见 `docs/06-iOS适配与构建指南.md`。
+- iOS 编译已通过 GitHub Actions 的 macOS runner 验证（未签名 IPA 13.4MB）；签名安装与真机交互待 iPhone 实测，清单见 `docs/06-iOS适配与构建指南.md`。
 - 反馈邮件依赖设备已安装邮箱客户端（`mailto` 已在 Manifest `<queries>` 中声明）。
 - 「前往发布页」直接打开 GitHub Release 页面，未接入应用内版本比较（`UpdateService.checkForUpdates` 已实现，可按需接入）。
 - `android/gradle.properties` 已加 `kotlin.incremental=false`：Windows 下 pub cache（C:）与工程（D:）跨盘符时，Kotlin 增量编译会报 `this and base files have different roots` 导致插件模块编译失败。

@@ -2,7 +2,7 @@
 
 - **日期**：2026-12-30
 - **对应版本**：v1.2.0（`pubspec` `1.2.0+3`；iOS 上 `CFBundleShortVersionString = 1.2.0`、`CFBundleVersion = 3`）
-- **结论**：项目**本身就是一个完整的 Flutter iOS 工程**（`ios/` 下有 `Runner.xcodeproj`、插件注册、App 图标、启动屏），Dart 业务代码也已是跨平台实现；本次补齐了 iOS 侧配置与一个会导致 iPhone 无法替换音效的兼容性 Bug。**但 iOS 产物必须在 macOS + Xcode 上编译/签名**——当前开发机是 Windows，只能完成配置与静态校验，无法在本机产出 `.ipa`，也没有真机实测。
+- **结论**：项目**本身就是一个完整的 Flutter iOS 工程**（`ios/` 下有 `Runner.xcodeproj`、插件注册、App 图标、启动屏），Dart 业务代码也已是跨平台实现；本次补齐了 iOS 侧配置与一个会导致 iPhone 无法替换音效的兼容性 Bug。**但 iOS 产物必须在 macOS + Xcode 上编译/签名**——当前开发机是 Windows，无法在本机编译，已通过 GitHub Actions 的 macOS runner 实测编译通过（见 §3）；签名安装与真机实测仍需按 §2/§5 完成。
 
 ---
 
@@ -78,7 +78,11 @@ flutter build ios --release --no-codesign --dart-define=GITHUB_REPO=Bigbug4/who-
 - 步骤：`subosito/flutter-action` 安装 Flutter 3.41.9 → `flutter pub get` → `flutter build ios --release --no-codesign` → 打包 `Payload/Runner.app` 为 `Runner-unsigned.ipa` → 上传 artifact；
 - 下载后：用 Sideloadly（Windows/macOS 都可用）拖入该 IPA，输入自己的 Apple ID 重签并安装到 iPhone（需在 iPhone 设置 → 通用 → VPN与设备管理 中信任开发者证书）。
 
-> ⚠️ 该工作流在本机（Windows）**无法实测**，首次运行若失败多半集中在两类原因：① `runs-on: macos-latest` 镜像里的 Xcode 与 Flutter 3.41.9 不匹配（可改为指定 `macos-15` 或升级 Flutter）；② runner 上 `pod install` 网络问题（可设置 `PUB_HOSTED_URL` 与 CocoaPods 镜像）。请按日志调整，不影响仓库里的 iOS 工程本身。
+**实测结果（2026-12-30，run [52714166933](https://github.com/Bigbug4/who-is-the-spy/actions/runs/52714166933)）**：
+- 触发方式：`workflow_dispatch`（main 分支 `52fa082`）；
+- 全部步骤通过：Checkout → Setup Flutter 3.41.9 → Pub get → **Build iOS (release, no codesign)** → Package unsigned IPA → Upload artifact，总耗时约 3.5 分钟；
+- 产物 artifact `ios-unsigned-ipa`：13,392,863 字节（`Runner-unsigned.ipa`，未签名）；
+- 结论：iOS 工程在 Xcode + Flutter 3.41.9 下可正常编译（6 个插件、Podfile、Asset Catalog、Info.plist 均通过），仅缺签名/真机运行验证。
 
 ---
 
@@ -108,7 +112,7 @@ flutter build ios --release --no-codesign --dart-define=GITHUB_REPO=Bigbug4/who-
 
 ## 6. 风险与备注
 
-- **未在本机实测**：Windows 无法运行 Xcode / iOS 模拟器，本轮完成的是工程配置与 Dart 侧兼容修复（有单测覆盖 UTI 配置），iOS 端实际编译与交互需按 §2/§3 在 macOS 或 Actions 上验证。
+- **编译已验证，真机未实测**：Windows 无法运行 Xcode / iOS 模拟器；iOS 编译通过 GitHub Actions 的 macOS runner 实测成功（见 §3），Dart 侧 UTI 配置有单测覆盖；签名安装与真机交互仍需按 §2/§5 在 iPhone 上确认。
 - **免费账号限制**：7 天有效期、最多 3 个 App；TestFlight 需付费账号。
 - **Bundle ID**：`com.mistydissipate.uncoveragent` 与 Android 一致；若 App Store Connect 已被占用，请改 `project.pbxproj`（Runner 与 RunnerTests）。
 - **版本号**：iOS 的版本号来自 `pubspec.yaml` 的 `version`（`FLUTTER_BUILD_NAME` / `FLUTTER_BUILD_NUMBER`），升级时两端自动一致。
