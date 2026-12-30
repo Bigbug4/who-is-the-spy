@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uncover_agent/models/game_models.dart';
 import 'package:uncover_agent/screens/host_screen.dart';
+import 'package:uncover_agent/screens/sound_settings_screen.dart';
 import 'package:uncover_agent/screens/word_bank_manage_screen.dart';
 import 'package:uncover_agent/services/game_service.dart';
 import 'package:uncover_agent/services/issue_report_service.dart';
@@ -51,6 +53,8 @@ class _SetupScreenState extends State<SetupScreen> {
   String? _wordPoolError;
   List<WordBank> _wordBanks = [];
   String? _selectedWordBankId;
+  String? _appVersion;
+  String? _appBuildNumber;
 
   int get _blankCount => _blankEnabled ? 1 : 0;
 
@@ -63,6 +67,26 @@ class _SetupScreenState extends State<SetupScreen> {
     super.initState();
     AppLogger.info('Setup screen initialized', name: 'SetupScreen');
     _init();
+    _loadAppVersion();
+  }
+
+  /// 读取版本号用于首页页脚展示（读不到时只显示应用名，不影响使用）。
+  Future<void> _loadAppVersion() async {
+    try {
+      final info = await PackageInfo.fromPlatform();
+      if (!mounted) return;
+      setState(() {
+        _appVersion = info.version;
+        _appBuildNumber = info.buildNumber;
+      });
+    } catch (_) {
+      // 测试环境或平台通道不可用时忽略。
+    }
+  }
+
+  Future<void> _openSoundSettings() async {
+    SoundService.play(SoundCue.tap, haptic: true);
+    await Navigator.push<void>(context, appRoute(const SoundSettingsScreen()));
   }
 
   Future<void> _init() async {
@@ -219,7 +243,7 @@ class _SetupScreenState extends State<SetupScreen> {
       playerNum = next;
       _normalizeCounts();
     });
-    SoundService.play(AppSound.tap, haptic: true);
+    SoundService.play(SoundCue.tap, haptic: true);
     _persistPrefs();
   }
 
@@ -227,7 +251,7 @@ class _SetupScreenState extends State<SetupScreen> {
     final next = (undercoverNum + delta).clamp(_minUndercover, _maxUndercover);
     if (next == undercoverNum) return;
     setState(() => undercoverNum = next);
-    SoundService.play(AppSound.tap, haptic: true);
+    SoundService.play(SoundCue.tap, haptic: true);
     _persistPrefs();
   }
 
@@ -244,7 +268,7 @@ class _SetupScreenState extends State<SetupScreen> {
       }
       _normalizeCounts();
     });
-    SoundService.play(AppSound.tap, haptic: true);
+    SoundService.play(SoundCue.tap, haptic: true);
     _persistPrefs();
   }
 
@@ -270,7 +294,7 @@ class _SetupScreenState extends State<SetupScreen> {
     });
 
     setState(() => _playerNames = normalized);
-    SoundService.play(AppSound.confirm);
+    SoundService.play(SoundCue.confirm);
     _persistPrefs();
   }
 
@@ -455,17 +479,27 @@ class _SetupScreenState extends State<SetupScreen> {
                           _buildWordBankCard(),
                           const SizedBox(height: 14),
                           _buildPlayersCard(),
+                          const SizedBox(height: 14),
+                          _buildSoundCard(),
+                          const SizedBox(height: 6),
                         ],
                       ),
                     ),
                   ),
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(20, 8, 20, 14),
-                    child: GradientButton(
-                      label: _isStarting ? '正在准备…' : '开始游戏',
-                      icon: Icons.play_arrow_rounded,
-                      loading: _isStarting,
-                      onPressed: canStart ? _startGame : null,
+                    padding: const EdgeInsets.fromLTRB(20, 8, 20, 10),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        GradientButton(
+                          label: _isStarting ? '正在准备…' : '开始游戏',
+                          icon: Icons.play_arrow_rounded,
+                          loading: _isStarting,
+                          onPressed: canStart ? _startGame : null,
+                        ),
+                        const SizedBox(height: 8),
+                        _buildVersionFooter(),
+                      ],
                     ),
                   ),
                 ],
@@ -524,7 +558,7 @@ class _SetupScreenState extends State<SetupScreen> {
             activeColor: AppColors.secondary,
             onChanged: (value) {
               setState(() => _randomizeOrder = value);
-              SoundService.play(AppSound.tap, haptic: true);
+              SoundService.play(SoundCue.tap, haptic: true);
               _persistPrefs();
             },
           ),
@@ -536,7 +570,7 @@ class _SetupScreenState extends State<SetupScreen> {
             activeColor: AppColors.primary,
             onChanged: (value) {
               setState(() => _revealRoleOnElimination = value);
-              SoundService.play(AppSound.tap, haptic: true);
+              SoundService.play(SoundCue.tap, haptic: true);
               _persistPrefs();
             },
           ),
@@ -618,7 +652,7 @@ class _SetupScreenState extends State<SetupScreen> {
                     : (value) {
                         if (value == null) return;
                         setState(() => _selectedWordBankId = value);
-                        SoundService.play(AppSound.tap, haptic: true);
+                        SoundService.play(SoundCue.tap, haptic: true);
                         _persistPrefs();
                       },
               ),
@@ -673,6 +707,97 @@ class _SetupScreenState extends State<SetupScreen> {
           body,
         ],
       ),
+    );
+  }
+
+  Widget _buildSoundCard() {
+    return GlassCard(
+      padding: const EdgeInsets.fromLTRB(16, 12, 8, 10),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 34,
+                height: 34,
+                decoration: BoxDecoration(
+                  color: AppColors.primary.withValues(alpha: 0.14),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: const Icon(Icons.graphic_eq_rounded, size: 19, color: AppColors.primary),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: ValueListenableBuilder<bool>(
+                  valueListenable: SoundService.enabledNotifier,
+                  builder: (context, enabled, _) => ValueListenableBuilder<String>(
+                    valueListenable: SoundService.packNotifier,
+                    builder: (context, packId, _) {
+                      final pack = SoundPacks.byId(packId);
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text('搞笑音效', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+                          const SizedBox(height: 2),
+                          Text(
+                            enabled ? '${pack.emoji} ${pack.name} · 错杀平民有专属 BGM' : '已静音 · 点右侧开关恢复',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(fontSize: 12, color: AppColors.textFaint),
+                          ),
+                        ],
+                      );
+                    },
+                  ),
+                ),
+              ),
+              ValueListenableBuilder<bool>(
+                valueListenable: SoundService.enabledNotifier,
+                builder: (context, enabled, _) => Tooltip(
+                  message: enabled ? '关闭音效' : '开启音效',
+                  child: Switch(value: enabled, onChanged: _toggleSound),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 2),
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  '${SoundPacks.all.length} 套风格音效包 · 支持自定义替换',
+                  style: const TextStyle(fontSize: 12, color: AppColors.textFaint),
+                ),
+              ),
+              TextButton.icon(
+                onPressed: _openSoundSettings,
+                icon: const Icon(Icons.tune_rounded, size: 17),
+                label: const Text('音效设置'),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _toggleSound(bool value) async {
+    final next = await SoundService.setEnabled(value);
+    if (!mounted) return;
+    _showSnack(next ? '音效已开启' : '音效已关闭，游戏全程静音');
+  }
+
+  /// 首页常驻版本页脚：始终可见，不用滚动。
+  Widget _buildVersionFooter() {
+    final version = _appVersion;
+    final build = _appBuildNumber;
+    final text = version == null
+        ? '谁是卧底助手'
+        : '谁是卧底助手 · v$version${build != null && build.isNotEmpty ? '（Build $build）' : ''}';
+    return Text(
+      text,
+      style: const TextStyle(fontSize: 11.5, color: AppColors.textFaint, letterSpacing: 0.2),
     );
   }
 

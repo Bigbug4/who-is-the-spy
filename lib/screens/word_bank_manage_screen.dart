@@ -69,7 +69,7 @@ class _WordBankManageScreenState extends State<WordBankManageScreen> {
   Future<void> _toggleBank(WordBank bank, bool enabled) async {
     try {
       await WordPoolService.setBankEnabled(bank.id, enabled);
-      SoundService.play(AppSound.tap, haptic: true);
+      SoundService.play(SoundCue.tap, haptic: true);
       await _reload();
     } catch (error) {
       _showSnack(error is StateError ? error.message : error.toString());

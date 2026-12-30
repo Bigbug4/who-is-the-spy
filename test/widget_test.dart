@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uncover_agent/models/game_models.dart';
 import 'package:uncover_agent/screens/host_screen.dart';
 import 'package:uncover_agent/screens/result_screen.dart';
 import 'package:uncover_agent/screens/setup_screen.dart';
 import 'package:uncover_agent/screens/smart_import_screen.dart';
+import 'package:uncover_agent/screens/vote_screen.dart';
+import 'package:uncover_agent/services/game_service.dart';
 import 'package:uncover_agent/services/sound_service.dart';
 import 'package:uncover_agent/services/word_pool_service.dart';
 import 'package:uncover_agent/theme/app_theme.dart';
@@ -17,11 +20,14 @@ void main() {
   const launchChannel = MethodChannel('plugins.flutter.io/url_launcher');
 
   setUpAll(() {
-    SoundService.enabled = false;
+    // 测试环境不触碰原生音频播放器（仍会记录开关状态与最后播放的场景）
+    SoundService.muteAudio = true;
   });
 
-  setUp(() {
+  setUp(() async {
     SharedPreferences.setMockInitialValues({});
+    await SoundService.init();
+    SoundService.lastCue = null;
   });
 
   Future<void> pumpSetupScreen(WidgetTester tester, {Uri? releasePageUri}) async {
@@ -272,4 +278,177 @@ void main() {
       expect(find.text('解析完成'), findsNothing);
     });
   });
+
+  group('版本信息与音效设置（设置页）', () {
+    testWidgets('首页常驻显示版本号（来自 PackageInfo）', (tester) async {
+      PackageInfo.setMockInitialValues(
+        appName: '谁是卧底助手',
+        packageName: 'com.mistydissipate.uncoveragent',
+        version: '1.2.0',
+        buildNumber: '3',
+        buildSignature: '',
+      );
+      await pumpSetupScreen(tester);
+
+      expect(find.text('谁是卧底助手 · v1.2.0（Build 3）'), findsOneWidget);
+    });
+
+    testWidgets('设置页可一键关闭音效，并可进入「音效与关于」页', (tester) async {
+      await pumpSetupScreen(tester);
+
+      // 音效卡片在滚动区底部，先滚到可见
+      await tester.ensureVisible(find.text('音效设置'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('关闭音效'));
+      await tester.pumpAndSettle();
+      expect(SoundService.enabled, isFalse);
+      expect(find.text('音效已关闭，游戏全程静音'), findsOneWidget);
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getBool(SoundService.prefEnabledKey), isFalse);
+
+      await tester.tap(find.text('音效设置'));
+      await tester.pumpAndSettle();
+      expect(find.text('音效与关于'), findsOneWidget);
+      expect(find.text('经典整活'), findsOneWidget);
+      expect(find.text('街机 8-bit'), findsOneWidget);
+      expect(find.text('使用中'), findsOneWidget);
+      expect(find.byTooltip('开启音效'), findsOneWidget);
+    });
+  });
+
+  group('名场面音效映射', () {
+    GameSetup makeSetup({int players = 3, int undercover = 1, int blank = 0}) => GameSetup(
+          playerCount: players,
+          undercoverCount: undercover,
+          blankCount: blank,
+          wordBankId: 'test:round',
+          wordBankName: '测试词库',
+          revealRoleOnElimination: true,
+          randomizeOrder: false,
+        );
+
+    GameRound makeRound(GameSetup setup, List<Player> players) => GameRound(
+          setup: setup,
+          players: players,
+          wordPair: const WordPair(civilian: '苹果', undercover: '梨', category: '测试', difficulty: 'easy'),
+          bankName: '测试词库',
+        );
+
+    Player p(int id, String name, GameRole role) => Player(id: id, name: name, role: role, word: '苹果');
+
+    Future<void> pumpVote(WidgetTester tester, GameRound round) async {
+      await tester.pumpWidget(
+        MaterialApp(theme: AppTheme.dark, home: VoteScreen(round: round, setup: round.setup)),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('错杀平民播放“错杀平民”音效，结算为卧底胜利', (tester) async {
+      final setup = makeSetup(players: 3);
+      final round = makeRound(setup, [
+        p(0, '阿明', GameRole.civilian),
+        p(1, '小红', GameRole.undercover),
+        p(2, '大壮', GameRole.civilian),
+      ]);
+      await pumpVote(tester, round);
+
+      await tester.tap(find.text('阿明'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('结算本轮投票'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('阿明 出局'), findsOneWidget);
+      expect(find.textContaining('误伤了平民'), findsOneWidget);
+      expect(SoundService.lastCue, SoundCue.eliminateCivilian);
+
+      // 弹窗内也能一键静音（跳过正在播放的尴尬音效）；页面 AppBar 与本弹窗各有一个喇叭按钮
+      await tester.tap(find.byTooltip('关闭音效').last);
+      await tester.pumpAndSettle();
+      expect(SoundService.enabled, isFalse);
+      await SoundService.setEnabled(true);
+
+      await tester.tap(find.text('继续'));
+      await tester.pumpAndSettle();
+      expect(find.byType(ResultScreen), findsOneWidget);
+      expect(find.text('卧底胜利'), findsOneWidget);
+      expect(SoundService.lastCue, SoundCue.winUndercover);
+    });
+
+    testWidgets('抓到卧底播放“卧底出局”音效，结算为平民胜利', (tester) async {
+      final setup = makeSetup(players: 3);
+      final round = makeRound(setup, [
+        p(0, '阿明', GameRole.civilian),
+        p(1, '小红', GameRole.undercover),
+        p(2, '大壮', GameRole.civilian),
+      ]);
+      await pumpVote(tester, round);
+
+      await tester.tap(find.text('小红'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('结算本轮投票'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('小红 出局'), findsOneWidget);
+      expect(SoundService.lastCue, SoundCue.eliminateUndercover);
+
+      await tester.tap(find.text('继续'));
+      await tester.pumpAndSettle();
+      expect(find.byType(ResultScreen), findsOneWidget);
+      expect(find.text('平民胜利'), findsOneWidget);
+      expect(SoundService.lastCue, SoundCue.winCivilian);
+    });
+
+    testWidgets('白板出局播放“白板出局”音效，游戏继续', (tester) async {
+      final setup = makeSetup(players: 5, undercover: 1, blank: 1);
+      final round = makeRound(setup, [
+        p(0, '阿明', GameRole.civilian),
+        p(1, '小红', GameRole.undercover),
+        p(2, '大壮', GameRole.civilian),
+        p(3, '小美', GameRole.civilian),
+        Player(id: 4, name: '阿强', role: GameRole.blank, word: ''),
+      ]);
+      await pumpVote(tester, round);
+
+      await tester.tap(find.text('阿强'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('结算本轮投票'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('阿强 出局'), findsOneWidget);
+      expect(SoundService.lastCue, SoundCue.eliminateBlank);
+
+      await tester.tap(find.text('继续'));
+      await tester.pumpAndSettle();
+      expect(find.byType(ResultScreen), findsNothing);
+      expect(find.text('第 2 轮投票'), findsOneWidget);
+    });
+
+    testWidgets('结算页结局音效可一键静音/跳过', (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.dark,
+          home: ResultScreen(
+            players: [
+              p(0, '阿明', GameRole.civilian),
+              p(1, '小红', GameRole.undercover),
+            ],
+            setup: makeSetup(players: 2),
+            wordPair: const WordPair(civilian: '苹果', undercover: '梨', category: '测试', difficulty: 'easy'),
+            bankName: '测试词库',
+            history: const [],
+            civiliansWin: true,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(SoundService.lastCue, SoundCue.winCivilian);
+
+      await tester.tap(find.byTooltip('关闭音效'));
+      await tester.pumpAndSettle();
+      expect(SoundService.enabled, isFalse);
+      expect(find.text('音效已关闭，点右上角喇叭可随时恢复'), findsOneWidget);
+      expect(find.byTooltip('开启音效'), findsOneWidget);
+    });
+  });
+
 }

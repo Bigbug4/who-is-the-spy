@@ -8,6 +8,7 @@ import '../utils/page_transitions.dart';
 import '../widgets/common/app_background.dart';
 import '../widgets/common/glass_card.dart';
 import '../widgets/common/gradient_button.dart';
+import '../widgets/common/sound_toggle_button.dart';
 import 'host_screen.dart';
 
 /// 结算页：展示胜负、本局词对、全员身份与得票记录，支持再来一局。
@@ -39,7 +40,8 @@ class _ResultScreenState extends State<ResultScreen> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       SoundService.heavyImpact();
-      SoundService.play(widget.civiliansWin ? AppSound.win : AppSound.lose);
+      // 结局名场面：平民胜利＝吵闹喜庆，卧底胜利＝鬼祟潜行接夸张揭晓
+      SoundService.play(widget.civiliansWin ? SoundCue.winCivilian : SoundCue.winUndercover);
     });
   }
 
@@ -73,59 +75,65 @@ class _ResultScreenState extends State<ResultScreen> {
       child: Scaffold(
         backgroundColor: Colors.transparent,
         body: SafeArea(
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 520),
-              child: Column(
-                children: [
-                  Expanded(
-                    child: SingleChildScrollView(
-                      padding: const EdgeInsets.fromLTRB(20, 18, 20, 12),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          _buildHero(win, gradient),
-                          const SizedBox(height: 24),
-                          _buildWordPairCard(),
-                          const SizedBox(height: 14),
-                          _buildPlayersCard(sortedPlayers),
-                          if (widget.history.isNotEmpty) ...[
-                            const SizedBox(height: 14),
-                            _buildHistoryCard(),
-                          ],
-                        ],
+          child: Stack(
+            children: [
+              Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 520),
+                  child: Column(
+                    children: [
+                      Expanded(
+                        child: SingleChildScrollView(
+                          padding: const EdgeInsets.fromLTRB(20, 18, 20, 12),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              _buildHero(win, gradient),
+                              const SizedBox(height: 24),
+                              _buildWordPairCard(),
+                              const SizedBox(height: 14),
+                              _buildPlayersCard(sortedPlayers),
+                              if (widget.history.isNotEmpty) ...[
+                                const SizedBox(height: 14),
+                                _buildHistoryCard(),
+                              ],
+                            ],
+                          ),
+                        ),
                       ),
-                    ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(20, 8, 20, 14),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: GhostButton(
-                            label: '返回首页',
-                            icon: Icons.home_outlined,
-                            expand: true,
-                            height: 56,
-                            onPressed: _backHome,
-                          ),
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(20, 8, 20, 14),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: GhostButton(
+                                label: '返回首页',
+                                icon: Icons.home_outlined,
+                                expand: true,
+                                height: 56,
+                                onPressed: _backHome,
+                              ),
+                            ),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              flex: 2,
+                              child: GradientButton(
+                                label: '再来一局',
+                                icon: Icons.replay_rounded,
+                                gradient: gradient,
+                                onPressed: _playAgain,
+                              ),
+                            ),
+                          ],
                         ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          flex: 2,
-                          child: GradientButton(
-                            label: '再来一局',
-                            icon: Icons.replay_rounded,
-                            gradient: gradient,
-                            onPressed: _playAgain,
-                          ),
-                        ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
-                ],
+                ),
               ),
-            ),
+              // 结局音效播到一半也能一键静音/跳过
+              const Positioned(top: 4, right: 8, child: SoundToggleButton()),
+            ],
           ),
         ),
       ),

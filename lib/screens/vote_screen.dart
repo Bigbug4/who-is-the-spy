@@ -10,6 +10,7 @@ import '../utils/page_transitions.dart';
 import '../widgets/common/app_background.dart';
 import '../widgets/common/glass_card.dart';
 import '../widgets/common/gradient_button.dart';
+import '../widgets/common/sound_toggle_button.dart';
 import 'result_screen.dart';
 
 class VoteScreen extends StatefulWidget {
@@ -57,7 +58,7 @@ class _VoteScreenState extends State<VoteScreen> {
     setState(() {
       _votes[playerId] = (_votes[playerId] ?? 0) + 1;
     });
-    SoundService.play(AppSound.tap, haptic: true);
+    SoundService.play(SoundCue.tap, haptic: true);
   }
 
   void _removeVote(int playerId) {
@@ -71,13 +72,13 @@ class _VoteScreenState extends State<VoteScreen> {
         _votes[playerId] = current - 1;
       }
     });
-    SoundService.play(AppSound.tap, haptic: true);
+    SoundService.play(SoundCue.tap, haptic: true);
   }
 
   void _clearVotes() {
     if (_votes.isEmpty) return;
     setState(_votes.clear);
-    SoundService.play(AppSound.tap, haptic: true);
+    SoundService.play(SoundCue.tap, haptic: true);
   }
 
   Future<void> _settleVotes() async {
@@ -117,7 +118,8 @@ class _VoteScreenState extends State<VoteScreen> {
       });
 
       SoundService.heavyImpact();
-      SoundService.play(AppSound.eliminate);
+      // 名场面音效：按出局者身份选不同“整活”反馈（错杀平民/抓到卧底/白板出局）
+      SoundService.play(_eliminationCue(eliminated.role));
       if (!mounted) return;
       await _showEliminationDialog(eliminated, outcome.topVotes);
       if (!mounted) return;
@@ -128,6 +130,17 @@ class _VoteScreenState extends State<VoteScreen> {
       }
     } finally {
       if (mounted) setState(() => _settling = false);
+    }
+  }
+
+  SoundCue _eliminationCue(GameRole role) {
+    switch (role) {
+      case GameRole.civilian:
+        return SoundCue.eliminateCivilian;
+      case GameRole.undercover:
+        return SoundCue.eliminateUndercover;
+      case GameRole.blank:
+        return SoundCue.eliminateBlank;
     }
   }
 
@@ -147,7 +160,7 @@ class _VoteScreenState extends State<VoteScreen> {
     });
 
     SoundService.heavyImpact();
-    SoundService.play(AppSound.tie);
+    SoundService.play(SoundCue.tie);
     if (!mounted) return;
 
     await showDialog<void>(
@@ -163,6 +176,7 @@ class _VoteScreenState extends State<VoteScreen> {
         ),
         content: Text('$names 各得 ${outcome.topVotes} 票，本轮无人淘汰。\n请讨论后再投一次。'),
         actions: [
+          const SoundToggleButton(compact: true),
           TextButton(
             onPressed: () => Navigator.pop(dialogContext),
             child: const Text('重新投票'),
@@ -229,6 +243,7 @@ class _VoteScreenState extends State<VoteScreen> {
           ],
         ),
         actions: [
+          const SoundToggleButton(compact: true),
           TextButton(
             onPressed: () => Navigator.pop(dialogContext),
             child: Text(reveal ? '继续' : '知道了'),
@@ -464,6 +479,7 @@ class _VoteScreenState extends State<VoteScreen> {
               onPressed: _showForgotWord,
               icon: const Icon(Icons.visibility_outlined),
             ),
+            const SoundToggleButton(),
             const SizedBox(width: 4),
           ],
         ),
@@ -792,7 +808,7 @@ class _HoldToRevealDialogState extends State<_HoldToRevealDialog> {
           Listener(
             onPointerDown: (_) {
               setState(() => _holding = true);
-              SoundService.play(AppSound.tap, haptic: true);
+              SoundService.play(SoundCue.tap, haptic: true);
             },
             onPointerUp: (_) => setState(() => _holding = false),
             onPointerCancel: (_) => setState(() => _holding = false),
@@ -870,7 +886,7 @@ class _SpeakerTimerSheetState extends State<_SpeakerTimerSheet> {
     if (_running) return;
     if (_remaining <= 0) _remaining = _total;
     setState(() => _running = true);
-    SoundService.play(AppSound.tap, haptic: true);
+    SoundService.play(SoundCue.tap, haptic: true);
     _timer?.cancel();
     _timer = Timer.periodic(const Duration(seconds: 1), _onTick);
   }
@@ -879,7 +895,7 @@ class _SpeakerTimerSheetState extends State<_SpeakerTimerSheet> {
     _timer?.cancel();
     _timer = null;
     setState(() => _running = false);
-    SoundService.play(AppSound.tap, haptic: true);
+    SoundService.play(SoundCue.tap, haptic: true);
   }
 
   void _reset({int? preset}) {
@@ -890,7 +906,7 @@ class _SpeakerTimerSheetState extends State<_SpeakerTimerSheet> {
       _remaining = _total;
       _running = false;
     });
-    SoundService.play(AppSound.tap, haptic: true);
+    SoundService.play(SoundCue.tap, haptic: true);
   }
 
   void _onTick(Timer timer) {
@@ -906,12 +922,12 @@ class _SpeakerTimerSheetState extends State<_SpeakerTimerSheet> {
         _running = false;
       });
       SoundService.heavyImpact();
-      SoundService.play(AppSound.confirm);
+      SoundService.play(SoundCue.confirm);
       return;
     }
     setState(() => _remaining -= 1);
     if (_remaining <= 5) {
-      SoundService.play(AppSound.tick);
+      SoundService.play(SoundCue.tick);
     }
   }
 

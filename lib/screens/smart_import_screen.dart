@@ -62,7 +62,7 @@ class _SmartImportScreenState extends State<SmartImportScreen> {
   Future<void> _copyPrompt() async {
     await Clipboard.setData(ClipboardData(text: _prompt));
     if (!mounted) return;
-    SoundService.play(AppSound.confirm, haptic: true);
+    SoundService.play(SoundCue.confirm, haptic: true);
     _showSnack('提示词已复制，发给 AI 后再把结果整段粘贴回来');
   }
 
@@ -85,13 +85,13 @@ class _SmartImportScreenState extends State<SmartImportScreen> {
         _error = null;
         _nameController.text = suggestedName.isNotEmpty ? suggestedName : '我的词库';
       });
-      SoundService.play(AppSound.confirm, haptic: true);
+      SoundService.play(SoundCue.confirm, haptic: true);
     } on FormatException catch (error) {
       setState(() {
         _preview = null;
         _error = error.message;
       });
-      SoundService.play(AppSound.tie);
+      SoundService.play(SoundCue.eliminateBlank);
     } catch (error) {
       setState(() {
         _preview = null;
@@ -117,7 +117,7 @@ class _SmartImportScreenState extends State<SmartImportScreen> {
     try {
       final bank = WordPoolService.buildUserBankFromPreview(preview, nameOverride: name);
       await WordPoolService.saveUserBank(bank);
-      SoundService.play(AppSound.win, haptic: true);
+      SoundService.play(SoundCue.winCivilian, haptic: true);
       if (!mounted) return;
       Navigator.of(context).pop(bank);
     } catch (error) {

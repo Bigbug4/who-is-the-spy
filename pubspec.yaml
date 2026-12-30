@@ -3,7 +3,7 @@ description: "谁是卧底助手 —— 聚会桌游主持助手（离线词库 
 publish_to: 'none'
 
 # 版本号规则：versionName+versionCode
-version: 1.1.0+2
+version: 1.2.0+3
 
 environment:
   sdk: ^3.11.0
@@ -17,22 +17,33 @@ dependencies:
   url_launcher: ^6.3.1
   package_info_plus: ^8.1.3
   http: ^1.2.2
-  # 音效播放（只播放内置的短 PCM WAV 资源，不联网）
+  # 音效播放（播放内置短 PCM WAV 资源或用户自定义的本地音频文件，不联网）
   # 固定在 6.7.1：6.8+ 要求 Flutter >= 3.44，本项目锁定 Flutter 3.41.9
   audioplayers: 6.7.1
+  # 自定义音效：用系统文件选择器挑选本地音频（1.1.0 要求 Flutter >= 3.35）
+  file_selector: 1.1.0
+  # 自定义音效落盘目录（与已解析的传递依赖同版本，避免升级到要求 Flutter 3.47 的 2.1.7）
+  path_provider: 2.1.5
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
   flutter_launcher_icons: ^0.14.4
+  # 测试用：替换 path_provider 平台实现与 PlatformInterface 校验
+  path_provider_platform_interface: 2.1.2
+  plugin_platform_interface: 2.1.8
 
 flutter:
   uses-material-design: true
   assets:
     - assets/word_pairs.json
     - assets/wordbanks/
-    - assets/sounds/
+    # 搞笑音效：3 套风格音效包，目录与 lib/services/sound_catalog.dart 一一对应
+    # （Flutter 只包含目录声明的直接子文件，子目录需逐个列出）
+    - assets/sounds/packs/classic/
+    - assets/sounds/packs/retro/
+    - assets/sounds/packs/drama/
 
 flutter_launcher_icons:
   android: true

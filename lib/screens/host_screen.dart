@@ -10,6 +10,7 @@ import '../utils/page_transitions.dart';
 import '../widgets/common/app_background.dart';
 import '../widgets/common/glass_card.dart';
 import '../widgets/common/gradient_button.dart';
+import '../widgets/common/sound_toggle_button.dart';
 import 'vote_screen.dart';
 
 class HostScreen extends StatefulWidget {
@@ -57,7 +58,7 @@ class _HostScreenState extends State<HostScreen> with SingleTickerProviderStateM
         _loadError = null;
       });
       _flipController.value = 0;
-      SoundService.play(AppSound.shuffle);
+      SoundService.play(SoundCue.shuffle);
     } catch (error) {
       if (!mounted) return;
       setState(() {
@@ -70,7 +71,7 @@ class _HostScreenState extends State<HostScreen> with SingleTickerProviderStateM
   void _revealWord() {
     if (_revealed || _flipController.isAnimating) return;
     setState(() => _revealed = true);
-    SoundService.play(AppSound.flip, haptic: true);
+    SoundService.play(SoundCue.flip, haptic: true);
     _flipController.forward();
   }
 
@@ -79,7 +80,7 @@ class _HostScreenState extends State<HostScreen> with SingleTickerProviderStateM
     if (round == null || !_revealed || _flipController.isAnimating) return;
 
     if (_index >= round.players.length - 1) {
-      SoundService.play(AppSound.confirm, haptic: true);
+      SoundService.play(SoundCue.confirm, haptic: true);
       await Navigator.pushReplacement<void, void>(
         context,
         appRoute(VoteScreen(round: round, setup: widget.setup)),
@@ -87,7 +88,7 @@ class _HostScreenState extends State<HostScreen> with SingleTickerProviderStateM
       return;
     }
 
-    SoundService.play(AppSound.next, haptic: true);
+    SoundService.play(SoundCue.next, haptic: true);
     await _flipController.reverse();
     if (!mounted) return;
     setState(() {
@@ -110,6 +111,10 @@ class _HostScreenState extends State<HostScreen> with SingleTickerProviderStateM
             icon: const Icon(Icons.close_rounded),
             onPressed: () => Navigator.of(context).maybePop(),
           ),
+          actions: const [
+            SoundToggleButton(),
+            SizedBox(width: 4),
+          ],
         ),
         body: SafeArea(
           top: false,

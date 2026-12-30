@@ -116,14 +116,14 @@ class _WordBankEditScreenState extends State<WordBankEditScreen> {
     setState(() {
       _entries = [..._entries, entry];
     });
-    SoundService.play(AppSound.tap, haptic: true);
+    SoundService.play(SoundCue.tap, haptic: true);
   }
 
   void _removeEntry(int index) {
     setState(() {
       _entries.removeAt(index);
     });
-    SoundService.play(AppSound.tap);
+    SoundService.play(SoundCue.tap);
   }
 
   void _save() {
@@ -148,7 +148,7 @@ class _WordBankEditScreenState extends State<WordBankEditScreen> {
         )
         .toList();
 
-    SoundService.play(AppSound.confirm, haptic: true);
+    SoundService.play(SoundCue.confirm, haptic: true);
     Navigator.pop(
       context,
       widget.bank.copyWith(

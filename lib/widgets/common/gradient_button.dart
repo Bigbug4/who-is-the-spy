@@ -88,7 +88,7 @@ class GradientButton extends StatelessWidget {
       pressedScale: 0.97,
       onTap: enabled
           ? () {
-              SoundService.play(AppSound.tap, haptic: true);
+              SoundService.play(SoundCue.tap, haptic: true);
               onPressed!.call();
             }
           : null,
@@ -127,7 +127,7 @@ class GhostButton extends StatelessWidget {
       pressedScale: 0.96,
       onTap: enabled
           ? () {
-              SoundService.play(AppSound.tap, haptic: true);
+              SoundService.play(SoundCue.tap, haptic: true);
               onPressed!.call();
             }
           : null,

@@ -1,6 +1,6 @@
 # 谁是卧底助手（Uncover Agent）
 
-**版本**：v1.1.0（pubspec `1.1.0+2`；分 abi 打包后 arm64 包 versionCode 显示为 2002 = 2000 + arm64 偏移 2）
+**版本**：v1.2.0（pubspec `1.2.0+3`；分 abi 打包后 arm64 包 versionCode 显示为 2003 = 2000 + arm64 偏移 3）
 **最后更新**：2026-12-30
 **状态**：可用（Android，Flutter 3.41.9 锁定）
 
@@ -16,7 +16,8 @@
 - 结算页展示胜负、本局词对、全员身份与每轮票数，一键再来一局
 - 9 个官方主题词库（511 组词对）+ 用户词库（新建 / 编辑 / 导出 TOML）
 - **智能导入**：把 AI（豆包、元宝等）生成的词库文本直接粘贴，自动识别成词对；内置可一键复制的 AI 提示词
-- 深色霓虹视觉 + 动效 + 内置音效（本地合成 WAV，离线可用）
+- 深色霓虹视觉 + 动效 + **搞笑音效**：3 套风格包（经典整活 / 街机 8-bit / 戏精大片）× 13 个场景，名场面反差音效（错杀平民=长号哀嚎、卧底胜利=鬼祟潜行接夸张揭晓），一键静音、单场景可替换为本地音频
+- **版本信息可见**：首页底部常驻 `谁是卧底助手 · v1.2.0（Build 3）`，「音效与关于」页展示版本 / 包名 / 引擎 / 素材声明
 
 ---
 
@@ -28,7 +29,8 @@ lib/
 ├── models/
 │   └── game_models.dart          # GameRole(平民/卧底/白板)、Player、GameSetup、VoteOutcome、VoteRoundRecord
 ├── screens/
-│   ├── setup_screen.dart         # 设置页（人数/卧底/白板/开关/词库/昵称）
+│   ├── setup_screen.dart         # 设置页（人数/卧底/白板/开关/词库/昵称 + 底部版本号）
+│   ├── sound_settings_screen.dart# 音效与关于（总开关/音效包/13 场景替换/版本与声明）
 │   ├── host_screen.dart          # 逐人看词（3D 翻牌）
 │   ├── vote_screen.dart          # 计票投票/平票重投/发言计时/投票记录/忘词回看
 │   ├── result_screen.dart        # 结算页
@@ -39,17 +41,18 @@ lib/
 │   ├── game_service.dart         # 开局生成、票数统计、胜负判定
 │   ├── word_pool_service.dart    # 词库加载/保存/导入导出
 │   ├── word_bank_parser.dart     # 智能解析器 + AI 提示词模板
-│   ├── sound_service.dart        # 音效与触感反馈
+│   ├── sound_service.dart        # 音效播放/开关/选包/自定义替换/持久化
+│   ├── sound_catalog.dart        # 场景-音效-资源路径目录（SoundCue/SoundClip/SoundPack）
 │   ├── issue_report_service.dart # 邮件反馈日志
 │   └── update_service.dart       # 发布页跳转 / 更新检查
 ├── theme/app_theme.dart          # 配色、主题、渐变
 ├── utils/
 │   ├── app_logger.dart
 │   └── page_transitions.dart     # 页面转场 / 渐显动画
-└── widgets/common/               # AppBackground / GlassCard / GradientButton / ScaleTap
+└── widgets/common/               # AppBackground / GlassCard / GradientButton / ScaleTap / SoundToggleButton
+assets/sounds/packs/{classic,retro,drama}/<cue>.wav   # 3 套包 × 13 场景，原创合成
 assets/
 ├── wordbanks/                    # 9 个 TOML 词库 + index.json
-├── sounds/                       # 10 个本地合成 WAV 音效
 └── ...
 ```
 
@@ -101,6 +104,16 @@ undercover = "香蕉"
 
 ---
 
+## 3.4 搞笑音效（v1.2.0 新增）
+
+- **3 套内置音效包**：`经典整活 🫠`（长号/卡祖笛/滑哨，主打尴尬反差）、`街机 8-bit 👾`（方波/三角波）、`戏精大片 🎭`（歌剧滑音/皇家号角/定音鼓），每套覆盖 13 个场景（7 个界面反馈 + 4 个淘汰名场面 + 2 个结局），全部由 `tool/gen_sound_packs.py` 原创合成（等效 CC0，无需署名），单个 0.08–2.9 秒。
+- **名场面映射**：错杀平民 → 沧桑长号 / Game Over / 歌剧“噢～～”；卧底出局 → 欠揍得意 / 道具获得；白板出局 → 疑惑泄气；平票 → 重投提示；平民胜利 → 跑调欢庆号角；卧底胜利 → 鬼祟潜行接夸张“DUN DUN DUNNNN”。
+- **一键关闭/跳过**：设置页开关 + 看词/投票/音效设置页 AppBar 喇叭 + 平票/淘汰弹窗 + 结算页右上角，点击即停播并全局静音。
+- **自定义替换**：设置页 →「音效设置」→「音效与关于」，单场景可选本地 mp3/wav/ogg/m4a/aac/flac（≤ 3 MB）替换，落盘至应用私有目录；支持恢复默认与清空全部。也可直接覆盖 `assets/sounds/packs/<pack>/<cue>.wav`。
+- **素材声明**：内置音效为原创合成；若引入第三方素材（Pixabay CC0、Kevin MacLeod CC BY 4.0 等）请把署名写入 `SoundPack.credits`，关于页会原样展示。详见 `docs/05-迭代2搞笑音效与版本信息.md`。
+
+---
+
 ## 4. 环境与依赖
 
 | 组件 | 版本 / 路径 | 说明 |
@@ -112,7 +125,7 @@ undercover = "香蕉"
 | NDK / CMake | 28.2.13676358 / 3.22.1 | 首次构建自动安装 |
 | 包名 | `com.mistydissipate.uncoveragent` | 发布签名使用专用 keystore |
 
-主要依赖：`audioplayers 6.7.1`（锁定，6.8+ 需 Flutter 3.44+）、`shared_preferences`、`url_launcher`、`package_info_plus`、`http`。**已移除 `google_fonts`，全部使用系统字体，无运行时联网下载字体。**
+主要依赖：`audioplayers 6.7.1`（锁定，6.8+ 需 Flutter 3.44+）、`shared_preferences`、`url_launcher`、`package_info_plus`、`http`、`file_selector 1.1.0`（自定义音效选择）、`path_provider 2.1.5`（自定义音效落盘）。**已移除 `google_fonts`，全部使用系统字体，无运行时联网下载字体。**
 
 ### 环境变量（用户级已持久化）
 
@@ -134,14 +147,14 @@ FLUTTER_STORAGE_BASE_URL=https://storage.flutter-io.cn
 ```bash
 flutter pub get
 flutter analyze                 # 0 issue
-flutter test                    # 35 个用例全部通过
+flutter test                    # 57 个用例全部通过
 ```
 
 ### 构建真机 arm64 release 包
 
 ```bash
 flutter build apk --release --target-platform android-arm64 --split-per-abi \
-  --dart-define=GITHUB_REPO=MistyDissipate/who-is-the-undercover
+  --dart-define=GITHUB_REPO=Bigbug4/who-is-the-spy
 ```
 
 产物：`build/app/outputs/flutter-apk/app-arm64-v8a-release.apk`（只保留此包）。安装：
@@ -163,5 +176,5 @@ adb install -r build\app\outputs\flutter-apk\app-arm64-v8a-release.apk
 - 未做真机自动化测试，需在真机（一加 Ace 2 / Android 16）上手工回归一遍新界面、音效与振动。
 - 反馈邮件依赖设备已安装邮箱客户端（`mailto` 已在 Manifest `<queries>` 中声明）。
 - 「前往发布页」直接打开 GitHub Release 页面，未接入应用内版本比较（`UpdateService.checkForUpdates` 已实现，可按需接入）。
-- 首次 release 构建若出现 Kotlin 守护进程报 `Could not close incremental caches in build\audioplayers_android\kotlin`，Gradle 会自动回退为进程内编译并成功；如复现可在 `android/gradle.properties` 加 `kotlin.compiler.execution.strategy=in-process` 或清理该目录后重试。
+- `android/gradle.properties` 已加 `kotlin.incremental=false`：Windows 下 pub cache（C:）与工程（D:）跨盘符时，Kotlin 增量编译会报 `this and base files have different roots` 导致插件模块编译失败。
 - 可选后续迭代：战绩统计、自定义角色、在线词库、CI 构建。
