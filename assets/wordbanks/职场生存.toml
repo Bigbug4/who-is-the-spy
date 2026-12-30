@@ -1,0 +1,181 @@
+name = "职场生存"
+
+[[pairs]]
+civilian = "简历"
+undercover = "求职信"
+
+[[pairs]]
+civilian = "面试"
+undercover = "笔试"
+
+[[pairs]]
+civilian = "加班"
+undercover = "值班"
+
+[[pairs]]
+civilian = "老板"
+undercover = "员工"
+
+[[pairs]]
+civilian = "同事"
+undercover = "同学"
+
+[[pairs]]
+civilian = "工资"
+undercover = "奖金"
+
+[[pairs]]
+civilian = "年终奖"
+undercover = "十三薪"
+
+[[pairs]]
+civilian = "会议"
+undercover = "培训"
+
+[[pairs]]
+civilian = "周报"
+undercover = "日报"
+
+[[pairs]]
+civilian = "钉钉"
+undercover = "企业微信"
+
+[[pairs]]
+civilian = "工位"
+undercover = "茶水间"
+
+[[pairs]]
+civilian = "辞职"
+undercover = "裁员"
+
+[[pairs]]
+civilian = "实习生"
+undercover = "应届生"
+
+[[pairs]]
+civilian = "考勤"
+undercover = "请假"
+
+[[pairs]]
+civilian = "团建"
+undercover = "聚餐"
+
+[[pairs]]
+civilian = "出差"
+undercover = "旅游"
+
+[[pairs]]
+civilian = "通勤"
+undercover = "堵车"
+
+[[pairs]]
+civilian = "房贷"
+undercover = "车贷"
+
+[[pairs]]
+civilian = "五险一金"
+undercover = "公积金"
+
+[[pairs]]
+civilian = "演示文稿"
+undercover = "电子表格"
+
+[[pairs]]
+civilian = "午饭"
+undercover = "外卖"
+
+[[pairs]]
+civilian = "午休"
+undercover = "摸鱼"
+
+[[pairs]]
+civilian = "绩效"
+undercover = "述职"
+
+[[pairs]]
+civilian = "升职"
+undercover = "加薪"
+
+[[pairs]]
+civilian = "汇报"
+undercover = "总结"
+
+[[pairs]]
+civilian = "名片"
+undercover = "工牌"
+
+[[pairs]]
+civilian = "盖章"
+undercover = "签字"
+
+[[pairs]]
+civilian = "合同"
+undercover = "发票"
+
+[[pairs]]
+civilian = "年假"
+undercover = "病假"
+
+[[pairs]]
+civilian = "调休"
+undercover = "补班"
+
+[[pairs]]
+civilian = "打卡机"
+undercover = "门禁卡"
+
+[[pairs]]
+civilian = "打印机"
+undercover = "碎纸机"
+
+[[pairs]]
+civilian = "工装"
+undercover = "正装"
+
+[[pairs]]
+civilian = "职业装"
+undercover = "休闲装"
+
+[[pairs]]
+civilian = "高考"
+undercover = "考研"
+
+[[pairs]]
+civilian = "班主任"
+undercover = "辅导员"
+
+[[pairs]]
+civilian = "作业"
+undercover = "试卷"
+
+[[pairs]]
+civilian = "期中考试"
+undercover = "期末考试"
+
+[[pairs]]
+civilian = "奖学金"
+undercover = "助学金"
+
+[[pairs]]
+civilian = "宿舍"
+undercover = "教室"
+
+[[pairs]]
+civilian = "钢笔"
+undercover = "签字笔"
+
+[[pairs]]
+civilian = "便签"
+undercover = "备忘录"
+
+[[pairs]]
+civilian = "日历"
+undercover = "日程表"
+
+[[pairs]]
+civilian = "咖啡机"
+undercover = "饮水机"
+
+[[pairs]]
+civilian = "电梯"
+undercover = "楼梯"

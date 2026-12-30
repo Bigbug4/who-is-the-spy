@@ -1,0 +1,161 @@
+name = "运动竞技"
+
+[[pairs]]
+civilian = "拳击"
+undercover = "散打"
+
+[[pairs]]
+civilian = "柔道"
+undercover = "跆拳道"
+
+[[pairs]]
+civilian = "击剑"
+undercover = "射箭"
+
+[[pairs]]
+civilian = "高尔夫"
+undercover = "台球"
+
+[[pairs]]
+civilian = "保龄球"
+undercover = "飞镖"
+
+[[pairs]]
+civilian = "攀岩"
+undercover = "蹦极"
+
+[[pairs]]
+civilian = "冲浪"
+undercover = "帆船"
+
+[[pairs]]
+civilian = "赛艇"
+undercover = "皮划艇"
+
+[[pairs]]
+civilian = "马拉松"
+undercover = "竞走"
+
+[[pairs]]
+civilian = "跳高"
+undercover = "跳远"
+
+[[pairs]]
+civilian = "铅球"
+undercover = "铁饼"
+
+[[pairs]]
+civilian = "标枪"
+undercover = "撑杆跳"
+
+[[pairs]]
+civilian = "举重"
+undercover = "健美"
+
+[[pairs]]
+civilian = "瑜伽"
+undercover = "普拉提"
+
+[[pairs]]
+civilian = "广场舞"
+undercover = "健身操"
+
+[[pairs]]
+civilian = "太极拳"
+undercover = "八段锦"
+
+[[pairs]]
+civilian = "电竞"
+undercover = "围棋"
+
+[[pairs]]
+civilian = "象棋"
+undercover = "国际象棋"
+
+[[pairs]]
+civilian = "五子棋"
+undercover = "跳棋"
+
+[[pairs]]
+civilian = "赛车"
+undercover = "卡丁车"
+
+[[pairs]]
+civilian = "滑板"
+undercover = "轮滑"
+
+[[pairs]]
+civilian = "滑翔伞"
+undercover = "热气球"
+
+[[pairs]]
+civilian = "潜水"
+undercover = "跳水"
+
+[[pairs]]
+civilian = "蹦床"
+undercover = "秋千"
+
+[[pairs]]
+civilian = "拔河"
+undercover = "扳手腕"
+
+[[pairs]]
+civilian = "飞盘"
+undercover = "橄榄球"
+
+[[pairs]]
+civilian = "棒球"
+undercover = "垒球"
+
+[[pairs]]
+civilian = "曲棍球"
+undercover = "冰球"
+
+[[pairs]]
+civilian = "壁球"
+undercover = "板球"
+
+[[pairs]]
+civilian = "毽子"
+undercover = "空竹"
+
+[[pairs]]
+civilian = "呼啦圈"
+undercover = "跳绳"
+
+[[pairs]]
+civilian = "广播体操"
+undercover = "眼保健操"
+
+[[pairs]]
+civilian = "铁人三项"
+undercover = "十项全能"
+
+[[pairs]]
+civilian = "世界杯"
+undercover = "奥运会"
+
+[[pairs]]
+civilian = "金牌"
+undercover = "银牌"
+
+[[pairs]]
+civilian = "裁判"
+undercover = "教练"
+
+[[pairs]]
+civilian = "啦啦队"
+undercover = "仪仗队"
+
+[[pairs]]
+civilian = "观众席"
+undercover = "替补席"
+
+[[pairs]]
+civilian = "健身房"
+undercover = "体育馆"
+
+[[pairs]]
+civilian = "球鞋"
+undercover = "跑鞋"

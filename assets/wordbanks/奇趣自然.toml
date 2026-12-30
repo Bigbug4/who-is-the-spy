@@ -1,0 +1,185 @@
+name = "奇趣自然"
+
+[[pairs]]
+civilian = "月亮"
+undercover = "星星"
+
+[[pairs]]
+civilian = "银河"
+undercover = "流星"
+
+[[pairs]]
+civilian = "火山"
+undercover = "地震"
+
+[[pairs]]
+civilian = "台风"
+undercover = "龙卷风"
+
+[[pairs]]
+civilian = "沙漠"
+undercover = "戈壁"
+
+[[pairs]]
+civilian = "冰川"
+undercover = "雪山"
+
+[[pairs]]
+civilian = "瀑布"
+undercover = "喷泉"
+
+[[pairs]]
+civilian = "溶洞"
+undercover = "峡谷"
+
+[[pairs]]
+civilian = "岛屿"
+undercover = "半岛"
+
+[[pairs]]
+civilian = "湖泊"
+undercover = "绿洲"
+
+[[pairs]]
+civilian = "北极"
+undercover = "南极"
+
+[[pairs]]
+civilian = "企鹅"
+undercover = "海豹"
+
+[[pairs]]
+civilian = "蝙蝠"
+undercover = "燕子"
+
+[[pairs]]
+civilian = "蜜蜂"
+undercover = "蝴蝶"
+
+[[pairs]]
+civilian = "蚂蚁"
+undercover = "白蚁"
+
+[[pairs]]
+civilian = "蜘蛛"
+undercover = "螳螂"
+
+[[pairs]]
+civilian = "鳄鱼"
+undercover = "蜥蜴"
+
+[[pairs]]
+civilian = "骆驼"
+undercover = "羊驼"
+
+[[pairs]]
+civilian = "孔雀"
+undercover = "凤凰"
+
+[[pairs]]
+civilian = "蜻蜓"
+undercover = "蚊子"
+
+[[pairs]]
+civilian = "蜗牛"
+undercover = "蚯蚓"
+
+[[pairs]]
+civilian = "恐龙"
+undercover = "猛犸象"
+
+[[pairs]]
+civilian = "考拉"
+undercover = "树懒"
+
+[[pairs]]
+civilian = "松鼠"
+undercover = "花栗鼠"
+
+[[pairs]]
+civilian = "北极熊"
+undercover = "棕熊"
+
+[[pairs]]
+civilian = "猎豹"
+undercover = "花豹"
+
+[[pairs]]
+civilian = "啄木鸟"
+undercover = "猫头鹰"
+
+[[pairs]]
+civilian = "鹦鹉"
+undercover = "八哥"
+
+[[pairs]]
+civilian = "天鹅"
+undercover = "大雁"
+
+[[pairs]]
+civilian = "海星"
+undercover = "水母"
+
+[[pairs]]
+civilian = "珊瑚"
+undercover = "海草"
+
+[[pairs]]
+civilian = "蘑菇"
+undercover = "木耳"
+
+[[pairs]]
+civilian = "仙人掌"
+undercover = "多肉"
+
+[[pairs]]
+civilian = "含羞草"
+undercover = "向日葵"
+
+[[pairs]]
+civilian = "蒲公英"
+undercover = "柳絮"
+
+[[pairs]]
+civilian = "竹子"
+undercover = "甘蔗"
+
+[[pairs]]
+civilian = "银杏"
+undercover = "枫叶"
+
+[[pairs]]
+civilian = "极光"
+undercover = "彩虹"
+
+[[pairs]]
+civilian = "陨石"
+undercover = "彗星"
+
+[[pairs]]
+civilian = "沼泽"
+undercover = "流沙"
+
+[[pairs]]
+civilian = "钟乳石"
+undercover = "石笋"
+
+[[pairs]]
+civilian = "温泉"
+undercover = "冷泉"
+
+[[pairs]]
+civilian = "沙尘暴"
+undercover = "雾霾"
+
+[[pairs]]
+civilian = "冰雹"
+undercover = "霜冻"
+
+[[pairs]]
+civilian = "月食"
+undercover = "日食"
+
+[[pairs]]
+civilian = "潮汐"
+undercover = "洋流"
