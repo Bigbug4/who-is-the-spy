@@ -1,0 +1,60 @@
+# iOS 未签名构建（手动触发或打 v* 标签时触发）。
+#
+# 用途：在没有 Mac 的情况下，借助 GitHub 托管的 macOS 机器产出未签名 IPA / Runner.app：
+#   - 在仓库 Actions 页面手动 Run workflow，或推送形如 v1.2.0 的 tag；
+#   - 产物 Runner-unsigned.ipa 仅为「未签名」包，不能直接装到未越狱 iPhone：
+#     需用 Sideloadly / AltStore / Xcode 以自己的 Apple ID 重新签名后安装；
+#   - 正式分发（TestFlight / App Store）请在有 Apple Developer 账号的 Mac 上执行
+#     `flutter build ipa` 并上传。
+#
+# 说明：本工作流在 Windows 开发机上无法本地验证，若首次运行失败请按日志调整
+# macOS 镜像（runs-on）或 Flutter 版本。applicationId / Bundle ID 与 Android 保持一致。
+name: iOS 未签名构建
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build-ios:
+    name: Build iOS (unsigned)
+    runs-on: macos-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter 3.41.9
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.41.9'
+          cache: true
+
+      - name: Flutter version
+        run: flutter --version
+
+      - name: Pub get
+        run: flutter pub get
+
+      - name: Build iOS (release, no codesign)
+        run: >
+          flutter build ios --release --no-codesign
+          --dart-define=GITHUB_REPO=Bigbug4/who-is-the-spy
+
+      - name: Package unsigned IPA
+        run: |
+          set -e
+          mkdir -p Payload
+          cp -R build/ios/iphoneos/Runner.app Payload/Runner.app
+          zip -qry Runner-unsigned.ipa Payload
+          ls -lh Runner-unsigned.ipa
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-unsigned-ipa
+          path: Runner-unsigned.ipa
+          if-no-files-found: error

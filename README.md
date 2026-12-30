@@ -2,7 +2,7 @@
 
 **版本**：v1.2.0（pubspec `1.2.0+3`；分 abi 打包后 arm64 包 versionCode 显示为 2003 = 2000 + arm64 偏移 3）
 **最后更新**：2026-12-30
-**状态**：可用（Android，Flutter 3.41.9 锁定）
+**状态**：Android 可用（已发布 v1.2.0 APK）；iOS 工程与代码已适配 iPhone，需在 macOS + Xcode 上构建/签名（详见 `docs/06-iOS适配与构建指南.md`）
 
 ---
 
@@ -171,9 +171,33 @@ adb install -r build\app\outputs\flutter-apk\app-arm64-v8a-release.apk
 
 ---
 
+## 5.1 iOS / iPhone 版本
+
+项目自带完整 iOS 工程（`ios/Runner.xcodeproj`），已为 iPhone 完成适配：
+
+- Bundle ID 与 Android 一致：`com.mistydissipate.uncoveragent`；最低 iOS 13.0（`ios/Podfile` 同步锁定）
+- iPhone 竖屏锁定、iPad 四向（与 `main.dart` 方向策略一致）；启动屏深色底 `#0B1020`
+- `Info.plist`：`LSApplicationQueriesSchemes`（mailto/https/http，修复反馈邮件在 iOS 失效）、`UIUserInterfaceStyle = Dark`、`ITSAppUsesNonExemptEncryption = false`、`CFBundleLocalizations = [zh-Hans, en]`
+- 修复 `file_selector_ios` 必须提供 UTI 的问题（`audioFileTypeGroup` 带 `uniformTypeIdentifiers`），iPhone 上自定义替换音效可用
+- 6 个插件均有 iOS 实现：audioplayers_darwin / file_selector_ios / path_provider_foundation / shared_preferences_foundation / url_launcher_ios / package_info_plus
+
+**构建需要 macOS + Xcode**（Windows 无法编译 iOS）：
+
+```bash
+flutter pub get
+cd ios && pod install && cd ..
+open ios/Runner.xcworkspace      # 选 Signing Team 后真机运行
+flutter build ipa --release --dart-define=GITHUB_REPO=Bigbug4/who-is-the-spy
+```
+
+没有 Mac 时可用仓库自带工作流 `.github/workflows/ios-unsigned.yml`（Actions 手动触发或推送 `v*` tag）产出**未签名** `Runner-unsigned.ipa`，再用 Sideloadly / AltStore 以个人 Apple ID 重签安装。完整步骤、差异与真机回归清单见 `docs/06-iOS适配与构建指南.md`。
+
+---
+
 ## 6. 已知事项与后续
 
 - 未做真机自动化测试，需在真机（一加 Ace 2 / Android 16）上手工回归一遍新界面、音效与振动。
+- iOS 版本未在本机编译验证（Windows 无 Xcode）：配置与 Dart 侧兼容已改好，需在 macOS / GitHub Actions 上首次构建确认，清单见 `docs/06-iOS适配与构建指南.md`。
 - 反馈邮件依赖设备已安装邮箱客户端（`mailto` 已在 Manifest `<queries>` 中声明）。
 - 「前往发布页」直接打开 GitHub Release 页面，未接入应用内版本比较（`UpdateService.checkForUpdates` 已实现，可按需接入）。
 - `android/gradle.properties` 已加 `kotlin.incremental=false`：Windows 下 pub cache（C:）与工程（D:）跨盘符时，Kotlin 增量编译会报 `this and base files have different roots` 导致插件模块编译失败。

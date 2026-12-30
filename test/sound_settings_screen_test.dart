@@ -110,6 +110,15 @@ void main() {
     expect(find.textContaining('等效 CC0'), findsOneWidget);
   });
 
+  test('音频选择类型过滤：同时提供扩展名、MIME 与 iOS 必需的 UTI', () {
+    expect(audioFileTypeGroup.extensions, containsAll(<String>['mp3', 'wav', 'ogg', 'm4a', 'aac', 'flac']));
+    expect(audioFileTypeGroup.mimeTypes, contains('audio/*'));
+    // file_selector_ios 强制要求 uniformTypeIdentifiers 非空，否则 iPhone 上选文件直接抛 ArgumentError
+    expect(audioFileTypeGroup.uniformTypeIdentifiers, isNotNull);
+    expect(audioFileTypeGroup.uniformTypeIdentifiers, contains('public.audio'));
+    expect(audioFileTypeGroup.allowsAny, isFalse);
+  });
+
   testWidgets('替换为本地音频：显示自定义来源、落盘并可恢复默认', (tester) async {
     var pickerCalls = 0;
     final fakeBytes = List<int>.generate(256, (i) => i % 256);

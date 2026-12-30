@@ -21,6 +21,26 @@ class PickedSoundFile {
 /// 音频文件选择函数（可注入，便于测试）。
 typedef SoundFilePicker = Future<PickedSoundFile?> Function();
 
+/// 自定义音效的文件类型过滤（一套配置覆盖 Android / iOS / 桌面端）：
+/// - [XTypeGroup.extensions]：Android、macOS、Windows、Linux 用扩展名过滤；
+/// - [XTypeGroup.mimeTypes]：Android 给系统文件选择器的 MIME 过滤；
+/// - [XTypeGroup.uniformTypeIdentifiers]：iOS 必填——file_selector_ios 会直接校验 UTI 列表非空，
+///   缺省时 `openFile` 会抛 ArgumentError（导致 iPhone 上无法替换音效）。
+const XTypeGroup audioFileTypeGroup = XTypeGroup(
+  label: '音频文件',
+  extensions: <String>['mp3', 'wav', 'ogg', 'm4a', 'aac', 'flac'],
+  mimeTypes: <String>['audio/*'],
+  uniformTypeIdentifiers: <String>[
+    'public.audio',
+    'public.mp3',
+    'public.mpeg-4-audio',
+    'com.microsoft.waveform-audio',
+    'public.aac-audio',
+    'org.xiph.flac',
+    'org.xiph.ogg-audio',
+  ],
+);
+
 /// 「音效与关于」页：总开关、风格音效包切换与试听、场景音效替换/恢复、版本信息与许可声明。
 class SoundSettingsScreen extends StatefulWidget {
   /// 测试注入：替代系统文件选择器。
@@ -101,12 +121,7 @@ class _SoundSettingsScreenState extends State<SoundSettingsScreen> {
   }
 
   Future<PickedSoundFile?> _pickWithFileSelector() async {
-    const typeGroup = XTypeGroup(
-      label: '音频文件',
-      extensions: <String>['mp3', 'wav', 'ogg', 'm4a', 'aac', 'flac'],
-      mimeTypes: <String>['audio/*'],
-    );
-    final file = await openFile(acceptedTypeGroups: const <XTypeGroup>[typeGroup]);
+    final file = await openFile(acceptedTypeGroups: const <XTypeGroup>[audioFileTypeGroup]);
     if (file == null) return null;
     final bytes = await file.readAsBytes();
     return PickedSoundFile(name: file.name, bytes: bytes);
