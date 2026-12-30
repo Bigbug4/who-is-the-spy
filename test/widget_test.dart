@@ -451,4 +451,39 @@ void main() {
     });
   });
 
+  group('窄屏适配（360dp 宽）', () {
+    testWidgets('结算页底部「返回首页 / 再来一局」不溢出', (tester) async {
+      tester.view.physicalSize = const Size(360, 640);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+
+      const setup = GameSetup(
+        playerCount: 2,
+        undercoverCount: 1,
+        wordBankId: 'test:narrow',
+        wordBankName: '测试词库',
+        randomizeOrder: false,
+      );
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.dark,
+          home: ResultScreen(
+            players: [
+              Player(id: 0, name: '阿明', role: GameRole.civilian, word: '苹果'),
+              Player(id: 1, name: '小红', role: GameRole.undercover, word: '梨', isAlive: false),
+            ],
+            setup: setup,
+            wordPair: const WordPair(civilian: '苹果', undercover: '梨', category: '测试', difficulty: 'easy'),
+            bankName: '测试词库',
+            history: const [],
+            civiliansWin: true,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expect(find.text('返回首页'), findsOneWidget);
+      expect(find.text('再来一局'), findsOneWidget);
+    });
+  });
 }

@@ -58,3 +58,6 @@ key.properties
 # Local tooling workspace (AI notes, caches)
 .workbuddy/
 
+
+# 截图测试的中间产物（已由 tool/optimize_screenshots.py 输出到 docs/store/screenshots/）
+tool/screenshot/goldens/

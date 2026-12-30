@@ -147,12 +147,19 @@ class GhostButton extends StatelessWidget {
               Icon(icon, size: 18, color: enabled ? tint : AppColors.textFaint),
               const SizedBox(width: 7),
             ],
-            Text(
-              label,
-              style: TextStyle(
-                color: enabled ? tint : AppColors.textFaint,
-                fontSize: 14,
-                fontWeight: FontWeight.w700,
+            // 窄屏（如 360dp 宽）下按钮被压缩时按比例缩小文字，而不是溢出
+            Flexible(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  style: TextStyle(
+                    color: enabled ? tint : AppColors.textFaint,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
               ),
             ),
           ],

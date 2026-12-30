@@ -147,7 +147,7 @@ FLUTTER_STORAGE_BASE_URL=https://storage.flutter-io.cn
 ```bash
 flutter pub get
 flutter analyze                 # 0 issue
-flutter test                    # 57 个用例全部通过
+flutter test                    # 60 个用例全部通过
 ```
 
 ### 构建真机 arm64 release 包
@@ -169,6 +169,19 @@ adb install -r build\app\outputs\flutter-apk\app-arm64-v8a-release.apk
 - 配置文件：`android/key.properties`（已在 `.gitignore` 中忽略，**不要提交到版本库**）
 - 备份好 keystore 与密码，后续升级必须使用同一签名；证书指纹用 `apksigner verify --print-certs <apk>` 在本机查看。
 - 反馈邮箱通过构建参数注入：`--dart-define=SUPPORT_EMAIL=<反馈邮箱>`（未注入时应用内反馈入口会提示未配置）。
+
+### 截图与软著材料（文档产物）
+
+```bash
+flutter test tool/screenshot/capture_screens_test.dart --update-goldens  # 离屏渲染 5 张 1080×1920 界面截图
+python tool/optimize_screenshots.py                                     # 去 Alpha / 重压缩为商店可用（均 < 1M）
+python tool/make_copyright_materials.py                                 # 生成软著程序鉴别材料(60页)与文档鉴别材料(17页)
+python tool/gen_sound_packs.py                                          # 重新合成 3 套 × 13 场景原创音效 WAV
+```
+
+- 截图：`docs/store/screenshots/`（设置页 / 看词页 / 投票页 / 音效与关于 / 结算页）；`tool/screenshot/` 下的测试默认不随 `flutter test` 执行。
+- 软著：`docs/copyright/程序鉴别材料_谁是卧底助手_V1.0.pdf`、`docs/copyright/文档鉴别材料_谁是卧底助手_V1.0.pdf`（生成脚本 `tool/make_copyright_materials.py`，纯标准库 + 本机 Chrome 无头打印）。
+- 隐私政策页：`docs/store/privacy-policy.html`（源文件），已发布到 GitHub Pages：https://bigbug4.github.io/who-is-the-spy/privacy-policy.html （入口 https://bigbug4.github.io/who-is-the-spy/ ，托管于 `gh-pages` 分支）。
 
 ---
 
@@ -193,7 +206,7 @@ flutter build ipa --release --dart-define=GITHUB_REPO=Bigbug4/who-is-the-spy
 
 没有 Mac 时可用仓库自带工作流 `.github/workflows/ios-unsigned.yml`（Actions 手动触发或推送 `v*` tag）产出**未签名** `Runner-unsigned.ipa`（已在 macOS runner 实测编译通过），再用 Sideloadly / AltStore 以个人 Apple ID 重签安装。完整步骤、差异与真机回归清单见 `docs/06-iOS适配与构建指南.md`。
 
-**上架与登记材料**：`docs/07-应用商店上架信息.md`（应用身份 / 平台填写总览）、`docs/store/OPPO软件商店上架材料.md`（OPPO 展示信息 / 权限说明 / 资质信息 / 隐私政策页）、`docs/copyright/软著登记填写文案.md`（软著登记逐字段填写文案）；证书指纹、keystore 路径、反馈邮箱等敏感信息不入库，需在本机获取。
+**上架与登记材料**：`docs/07-应用商店上架信息.md`（应用身份 / 平台填写总览）、`docs/store/OPPO软件商店上架材料.md`（OPPO 展示信息 / 权限说明 / 资质信息 / 隐私政策页）、`docs/store/screenshots/`（5 张 1080×1920 竖版截图）、`docs/copyright/软著登记填写文案.md` 与两份已生成的软著鉴别材料 PDF；证书指纹、keystore 路径、反馈邮箱等敏感信息不入库，需在本机获取。
 
 ---
 

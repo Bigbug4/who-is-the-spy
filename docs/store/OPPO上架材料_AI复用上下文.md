@@ -3,7 +3,7 @@
 > **这是什么**：一份自包含的「交接记忆」，用来在其他会话或新项目里，让 AI 不用翻聊天记录就能快速重建「谁是卧底助手」Android 版的 OPPO 软件商店上架材料（商店展示信息 / 权限说明 / 资质信息）。
 > **对应项目**：谁是卧底助手（Flutter 跨平台，Android + iOS）；本文件对应 Android 产品版本 **v1.2.0**。
 > **整理日期**：2026-12-30
-> **正式产物**（冲突时以它们为准）：`docs/store/OPPO软件商店上架材料.md`、`docs/store/ic_launcher_512.png`、`docs/store/privacy-policy.html`；截图待补拍。
+> **正式产物**（冲突时以它们为准）：`docs/store/OPPO软件商店上架材料.md`、`docs/store/ic_launcher_512.png`、`docs/store/screenshots/`（5 张 1080×1920 截图）、`docs/store/privacy-policy.html`（已部署：https://bigbug4.github.io/who-is-the-spy/privacy-policy.html）。
 
 ---
 
@@ -65,10 +65,11 @@
 本次上架版本为 v1.2.0：1、全新深色霓虹界面与动效，支持 3 至 12 人开局、卧底与白板配置、逐人翻牌看词、投票计票、平票重投、发言计时与结算；2、内置 9 个主题词库（511 组词对），新增智能词库导入，支持粘贴 AI 生成文本自动解析，支持自建词库与 TOML 导入导出；3、新增 3 套搞笑音效包（经典整活 / 街机 8-bit / 戏精大片）覆盖 13 个场景，支持一键静音与单场景自定义替换；4、新增首页版本信息与「音效与关于」页，支持检查更新与问题反馈。
 ```
 
-### 2.5 应用竖版截图（3–5 张，**待补拍**）
-- 规格：**1080×1920 px、PNG、每张 < 1M**；纯应用界面截图，不得有手机品牌边框或宣传图，状态栏不得有第三方通知图标。
-- 建议 5 张：设置页（底部版本号）→ 逐人看词翻牌 → 投票页 → 音效与关于页 → 结算页。
-- 补拍：`adb install -r build/app/outputs/flutter-apk/app-arm64-v8a-release.apk`；`adb shell wm size 1080x1920`；`adb exec-out screencap -p > 01_setup.png`；截完 `adb shell wm size reset`。
+### 2.5 应用竖版截图（5 张，**已生成**）
+- 规格：**1080×1920 px、PNG、每张 < 1M**；纯应用界面截图，无手机边框与宣传图。
+- 文件：`docs/store/screenshots/01_设置页.png`（842 KB）、`02_看词页.png`（776 KB）、`03_投票页.png`（173 KB，256 色）、`04_音效与关于.png`（932 KB）、`05_结算页.png`（848 KB）。
+- 生成：`flutter test tool/screenshot/capture_screens_test.dart --update-goldens`（离屏渲染 v1.2.0 真实界面，1080×1920/DPR 3.0）→ `python tool/optimize_screenshots.py`（去 Alpha 重压缩，超 1M 自动 256 色量化）。无系统状态栏、无第三方通知图标。
+- 真机补拍（可选）：`adb install -r build/app/outputs/flutter-apk/app-arm64-v8a-release.apk`；`adb shell wm size 1080x1920`；`adb exec-out screencap -p > 01_setup.png`；截完 `adb shell wm size reset`。
 - 横版截图：固定竖屏，无横版界面，可不上传。
 
 ---
@@ -102,7 +103,7 @@
 | 软件著作权归属权 | 必填 | 选「**自研**」 |
 | 软件版权证书 | 必填 | 选「**电子版**」上传软著登记证书 PDF（< 20M）。未取得证书时须先按 `docs/copyright/软著登记填写文案.md` 完成软著登记；登记材料不能代替证书上传 |
 | 免责承诺函 | 选填（建议提交） | 下载 OPPO 模板，按「线下聚会辅助工具、不收集个人信息、无付费与赌博功能」如实填写签字/盖章上传（JPG/PNG < 1M） |
-| 隐私政策网址 | **必填** | 本地源文件 `docs/store/privacy-policy.html`（待部署）；部署到公开 HTTPS 静态托管并验证 200 后再填，**不要编造已上线 URL** |
+| 隐私政策网址 | **必填** | **已部署**：`https://bigbug4.github.io/who-is-the-spy/privacy-policy.html`（GitHub Pages `gh-pages` 分支，已验证 HTTP 200）；入口页 `https://bigbug4.github.io/who-is-the-spy/` |
 | 特殊行业资质 | 视评估结果 | 不含需前置许可行业；评估未要求则留空 |
 | 上传特殊资质证书压缩包 | 视评估结果 | 无要求则不传；支持 JPG/PNG 或 zip（< 100M） |
 | 安全评估报告 | 视评估结果 | 无账号 / 无社交社区 / 无公众言论发布，通常不触发 |
@@ -110,14 +111,14 @@
 
 ### 隐私政策页
 - 本地源文件：`docs/store/privacy-policy.html`（纯静态中文 UTF-8 HTML，无外链脚本、无需登录；更新日期 2026 年 12 月 30 日）。
-- 公网地址：**尚未部署**（待用户发布到 GitHub Pages / 任意 HTTPS 静态托管后验证 HTTP 200 并回填）。
+- 公网地址：**https://bigbug4.github.io/who-is-the-spy/privacy-policy.html**（已部署，HTTP 200 已验证；入口页 `https://bigbug4.github.io/who-is-the-spy/`）。托管方式：仓库 `gh-pages` 分支根目录（`privacy-policy.html` + `index.html` + `.nojekyll`），GitHub Pages legacy 构建；改内容后需同步更新 `gh-pages` 分支。
 - 内容边界：不收集个人信息、无广告/统计/推送；设置/词库/音效仅本机；仅检查更新访问 GitHub Releases API；反馈走系统邮件客户端。
 - 格式要求：公开 HTTPS 直出静态 HTML，不能是 PDF、Word、图片、网盘分享页或需点击跳转的页面。
 
 ### 必须由用户本人办理的事项
-1. 软著登记与证书上传（见 `docs/copyright/软著登记填写文案.md`）。
-2. 部署隐私政策页并回填 URL。
-3. 补拍 1080×1920 竖版截图 3–5 张。
+1. 软著登记与证书上传（见 `docs/copyright/软著登记填写文案.md`；两份鉴别材料 PDF 已生成：程序 60 页、文档 17 页）。
+2. ~~部署隐私政策页~~：已完成（URL 见上）。
+3. ~~补拍 1080×1920 竖版截图~~：已生成 5 张（`docs/store/screenshots/`）。
 4. 免责承诺函签字/盖章上传。
 5. 特殊资质评估。
 6. 签名指纹如平台要求：本机执行 `apksigner verify --print-certs <apk>` 获取，不写入仓库。
@@ -139,10 +140,10 @@
 
 - [ ] 应用名 / 包名 / versionName 1.2.0 / versionCode 2003 与表单、版本说明一致
 - [ ] 图标 512×512、PNG RGB 无透明通道、直角、< 1M（`docs/store/ic_launcher_512.png` 已备）
-- [ ] 竖版截图 3–5 张、1080×1920、每张 < 1M、纯界面、状态栏干净（待补拍）
+- [x] 竖版截图 5 张、1080×1920、每张 < 1M、纯界面（`docs/store/screenshots/`，已生成）
 - [ ] 权限表单：仅 INTERNET；`BIND_DEVICE_ADMIN` 三项均「未使用」
 - [ ] INTERNET 补充说明已填（仅检查更新按需使用）
-- [ ] 隐私政策 URL 公网 200、内容与 App 内一致（待部署）
+- [x] 隐私政策 URL 公网 200、内容与 App 内一致（`https://bigbug4.github.io/who-is-the-spy/privacy-policy.html`，已验证）
 - [ ] 软著电子证书 PDF < 20M、权利人与申请主体一致（待登记）
 - [ ] 免责承诺函已签字/盖章
 - [ ] 特殊资质评估已完成
@@ -186,7 +187,8 @@
 | `docs/store/OPPO软件商店上架材料.md` | 正式逐项上架材料（可直接复制） |
 | `docs/store/OPPO上架材料_AI复用上下文.md` | 本文件（记忆包） |
 | `docs/store/ic_launcher_512.png` | 512×512 直角不透明商店图标 |
-| `docs/store/privacy-policy.html` | 隐私政策静态页（待部署） |
+| `docs/store/privacy-policy.html` | 隐私政策静态页（已部署：https://bigbug4.github.io/who-is-the-spy/privacy-policy.html） |
+| `docs/store/screenshots/` | 5 张 1080×1920 竖版截图（已生成） |
 | `docs/copyright/软著登记填写文案.md` | 软著登记填写文案（上架证书来源） |
 | `docs/copyright/软著登记材料_AI复用上下文.md` | 软著侧 AI 复用记忆包 |
 | `docs/07-应用商店上架信息.md` | 汇总说明（应用身份 / 平台填写 / 清单） |
