@@ -79,7 +79,7 @@ flutter build ios --release --no-codesign --dart-define=GITHUB_REPO=Bigbug4/who-
 - 下载后：用 Sideloadly（Windows/macOS 都可用）拖入该 IPA，输入自己的 Apple ID 重签并安装到 iPhone（需在 iPhone 设置 → 通用 → VPN与设备管理 中信任开发者证书）。
 
 **实测结果（2026-12-30，run [52714166933](https://github.com/Bigbug4/who-is-the-spy/actions/runs/52714166933)）**：
-- 触发方式：`workflow_dispatch`（main 分支 `52fa082`）；
+- 触发方式：`workflow_dispatch`（main 分支 `adfca7b`）；
 - 全部步骤通过：Checkout → Setup Flutter 3.41.9 → Pub get → **Build iOS (release, no codesign)** → Package unsigned IPA → Upload artifact，总耗时约 3.5 分钟；
 - 产物 artifact `ios-unsigned-ipa`：13,392,863 字节（`Runner-unsigned.ipa`，未签名）；
 - 结论：iOS 工程在 Xcode + Flutter 3.41.9 下可正常编译（6 个插件、Podfile、Asset Catalog、Info.plist 均通过），仅缺签名/真机运行验证。
